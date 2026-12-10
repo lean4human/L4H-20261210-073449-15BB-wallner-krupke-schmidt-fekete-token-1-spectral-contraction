@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-073449-15BB-wallner-krupke-schmidt-fekete-token-1-spectral-contraction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider $n=m+1$ robots with positive speed magnitudes $v_1,\\ldots,v_n$ in the rotational regime, where adjacent pairs have alternating head-on encounters. Use the centered collision coordinates $u_i=x_i-x_i^*$ for $1\\le i\\le m$, where $x_i^*=(\\sum_{j=1}^i v_j)/(\\sum_{j=1}^n v_j)$. Write $u'$ for the result of one sweep and use the zero boundary coordinates $u_0=u_n=u_0'=u_n'=0$.\n\nDefine the real $m\\times m$ matrices $A$ and $B$ by stacking the undamped relations $Au'=Bu$ for $1\\le i\\le m$.\n$$\n\\begin{aligned}\ni\\text{ odd}:\\quad u_i'&=-u_i+\\frac{2v_{i+1}}{v_i+v_{i+1}}u_{i-1}\n                    +\\frac{2v_i}{v_i+v_{i+1}}u_{i+1},\\\\\ni\\text{ even}:\\quad (v_i+v_{i+1})u_i'-2v_{i+1}u_{i-1}'-2v_i u_{i+1}'\n  &=-(v_i+v_{i+1})u_i .\n\\end{aligned}\n$$\n\nIn the Token-1 sweep a single one-directional token between robots 1 and 2 slows robot 1 by the fixed factor $\\alpha$ on its token-carrying leg. Keep $A$ and obtain $B_\\alpha$ by replacing the first row of $B$ with the coefficients in the following relation.\n$$\nu_1'=\\frac{v_2(1-2\\alpha)-\\alpha v_1}{v_2+\\alpha v_1}u_1\n     +\\frac{2\\alpha v_1}{v_2+\\alpha v_1}u_2 .\n$$\n\nLet $M_\\alpha=A^{-1}B_\\alpha$. For every $m\\ge1$, every positive speed vector, and every $0<\\alpha<1$, does the spectral radius satisfy $\\rho(M_\\alpha)<1$? Equivalently, does every eigenvalue of $M_\\alpha$ over $\\mathbb C$ have modulus strictly less than one? The conjecture includes the consequence that $M_\\alpha^k u\\to0$ as $k\\to\\infty$ for every $u\\in\\mathbb R^m$ under repeated application of this fixed map.",
+          "title": "Spectral Contraction of the Token-1 Transfer Map (Wallner et al., Conjecture 1)",
+          "value": "The strict spectral bound gives asymptotic stability of the velocity-proportional partition under repeated Token-1 sweeps for every finite positive-speed chain in the rotational regime."
+        },
+        "zh": {
+          "statement": "考虑处于旋转阶段的 $n=m+1$ 个机器人，相邻机器人对交替发生迎面碰撞。各机器人的速率 $v_1,\\ldots,v_n$ 均为正。对 $1\\le i\\le m$，取中心化碰撞坐标 $u_i=x_i-x_i^*$，其中 $x_i^*=(\\sum_{j=1}^i v_j)/(\\sum_{j=1}^n v_j)$。以 $u'$ 表示一轮更新后的向量，边界坐标满足 $u_0=u_n=u_0'=u_n'=0$。\n\n将以下无阻尼关系按 $1\\le i\\le m$ 叠成 $Au'=Bu$，定义两个实 $m\\times m$ 矩阵 $A$ 和 $B$。\n$$\n\\begin{aligned}\ni\\text{ 为奇数}:\\quad u_i'&=-u_i+\\frac{2v_{i+1}}{v_i+v_{i+1}}u_{i-1}\n                    +\\frac{2v_i}{v_i+v_{i+1}}u_{i+1},\\\\\ni\\text{ 为偶数}:\\quad (v_i+v_{i+1})u_i'-2v_{i+1}u_{i-1}'-2v_i u_{i+1}'\n  &=-(v_i+v_{i+1})u_i .\n\\end{aligned}\n$$\n\n在 Token-1 的一轮更新中，机器人 1 与 2 之间有一个单向令牌，机器人 1 在持令牌的行程上按固定因子 $\\alpha$ 减速。保留 $A$，用下式的系数替换 $B$ 的第一行，得到 $B_\\alpha$。\n$$\nu_1'=\\frac{v_2(1-2\\alpha)-\\alpha v_1}{v_2+\\alpha v_1}u_1\n     +\\frac{2\\alpha v_1}{v_2+\\alpha v_1}u_2 .\n$$\n\n令 $M_\\alpha=A^{-1}B_\\alpha$。对每个 $m\\ge1$、每个正速率向量以及每个 $0<\\alpha<1$，是否都有 $\\rho(M_\\alpha)<1$，即 $M_\\alpha$ 在 $\\mathbb C$ 上的每个特征值的模都严格小于一？猜想还陈述了由此得到的收敛性。反复应用这一固定映射时，对每个 $u\\in\\mathbb R^m$ 都有 $M_\\alpha^k u\\to0$（$k\\to\\infty$）。",
+          "title": "Token-1 转移映射的谱收缩（Wallner 等，猜想 1）",
+          "value": "严格谱界说明，在旋转阶段对任何有限的正速率机器人链反复施加 Token-1 更新时，按速度比例划分的平衡位置具有渐近稳定性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tobias Wallner",
+          "Dominik Krupke",
+          "Arne Schmidt",
+          "Sándor P. Fekete"
+        ],
+        "locator": "§IV.B.1, Conjecture 1 (Spectral contraction), PDF p. 4. The undamped odd and even rows are in §IV.A, PDF p. 3. The first-pair replacement is in §IV.B.1, PDF p. 4.",
+        "path": "README.md",
+        "prior_credit": "Wallner, Krupke, Schmidt and Fekete posed Conjecture 1 and proved the determinant bound in Lemma 3. Their Lemma 1 gives affine contraction for the two-robot illustration. TrureTuring proves the strict spectral bound and convergence of every real trajectory for the repeated Token-1 map in the fixed declaration cited below.",
+        "revision": "c8e11ad51bd998d4961bc848a801933562f5af60",
+        "sha256": "fe981c8279a8cb86d4ee8d563bafd7dc1a06845a13f7a067c4694b56ad80cf3a"
+      },
+      "state": "preparing",
+      "target_digest": "f71026bb472ab0cbb3df333d8beb73ba7fd10bcb4efa027713c33b8b3c838115"
+    }
+  }
 }
