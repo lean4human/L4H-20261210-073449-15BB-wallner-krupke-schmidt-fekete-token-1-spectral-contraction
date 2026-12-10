@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider $n=m+1$ robots with positive speed magnitudes $v_1,\\ldots,v_n$ in the rotational regime, where adjacent pairs have alternating head-on encounters. Use the centered collision coordinates $u_i=x_i-x_i^*$ for $1\\le i\\le m$, where $x_i^*=(\\sum_{j=1}^i v_j)/(\\sum_{j=1}^n v_j)$. Write $u'$ for the result of one sweep and use the zero boundary coordinates $u_0=u_n=u_0'=u_n'=0$.",
+      "id": "centered_coordinates",
+      "lean_fragment": "Matrix (Fin m) (Fin m) ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "i\\text{ odd}:\\quad u_i'&=-u_i+\\frac{2v_{i+1}}{v_i+v_{i+1}}u_{i-1}\n                    +\\frac{2v_i}{v_i+v_{i+1}}u_{i+1},\\\\",
+      "id": "odd_rows",
+      "lean_fragment": "noncomputable def WallnerTokenContraction.B (m : ℕ) (v : Fin (m + 1) → ℝ) : Matrix (Fin m) (Fin m) ℝ :=\n  fun i j => if i.val % 2 = 0 then\n    if i = j then -1\n    else if j.val + 1 = i.val then 2 * v i.succ / (v i.castSucc + v i.succ)\n    else if i.val + 1 = j.val then 2 * v i.castSucc / (v i.castSucc + v i.succ)\n    else 0\n  else if i = j then -(v i.castSucc + v i.succ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "i\\text{ even}:\\quad (v_i+v_{i+1})u_i'-2v_{i+1}u_{i-1}'-2v_i u_{i+1}'\n  &=-(v_i+v_{i+1})u_i .",
+      "id": "even_rows",
+      "lean_fragment": "noncomputable def WallnerTokenContraction.A (m : ℕ) (v : Fin (m + 1) → ℝ) : Matrix (Fin m) (Fin m) ℝ :=\n  fun i j => if i.val % 2 = 0 then\n    if i = j then 1 else 0\n  else if i = j then v i.castSucc + v i.succ\n  else if j.val + 1 = i.val then -2 * v i.succ\n  else if i.val + 1 = j.val then -2 * v i.castSucc\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the Token-1 sweep a single one-directional token between robots 1 and 2 slows robot 1 by the fixed factor $\\alpha$ on its token-carrying leg. Keep $A$ and obtain $B_\\alpha$ by replacing the first row of $B$ with the coefficients in the following relation.\n$$\nu_1'=\\frac{v_2(1-2\\alpha)-\\alpha v_1}{v_2+\\alpha v_1}u_1\n     +\\frac{2\\alpha v_1}{v_2+\\alpha v_1}u_2 .\n$$",
+      "id": "damped_first_row",
+      "lean_fragment": "noncomputable def WallnerTokenContraction.Balpha (m : ℕ) (v : Fin (m + 1) → ℝ) (α : ℝ) :\n    Matrix (Fin m) (Fin m) ℝ :=\n  fun i j => if i.val = 0 then\n    if i = j then (v i.succ * (1 - 2 * α) - α * v i.castSucc) /\n      (v i.succ + α * v i.castSucc)\n    else if i.val + 1 = j.val then 2 * α * v i.castSucc /\n      (v i.succ + α * v i.castSucc)\n    else 0\n  else WallnerTokenContraction.B m v i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $M_\\alpha=A^{-1}B_\\alpha$.",
+      "id": "transfer_map",
+      "lean_fragment": "noncomputable def WallnerTokenContraction.Malpha (m : ℕ) (v : Fin (m + 1) → ℝ) (α : ℝ) :\n    Matrix (Fin m) (Fin m) ℝ := (WallnerTokenContraction.A m v)⁻¹ * WallnerTokenContraction.Balpha m v α",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The chain is finite, with $m\\ge1$ adjacent pairs, and $v_j>0$ for every $1\\le j\\le m+1$. The damping factor satisfies $0<\\alpha<1$ and every iteration applies the same $M_\\alpha$ in centered coordinates. Boundary terms in the row formulas are zero.",
+      "id": "domain_and_fixed_parameter",
+      "lean_fragment": "∀ (m : ℕ), 1 ≤ m → ∀ (v : Fin (m + 1) → ℝ),\n    (∀ j, 0 < v j) → ∀ α : ℝ, 0 < α → α < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $m\\ge1$, every positive speed vector, and every $0<\\alpha<1$, does the spectral radius satisfy $\\rho(M_\\alpha)<1$? Equivalently, does every eigenvalue of $M_\\alpha$ over $\\mathbb C$ have modulus strictly less than one?",
+      "id": "strict_complex_spectrum",
+      "lean_fragment": "(∀ μ ∈ spectrum ℂ ((WallnerTokenContraction.Malpha m v α).map (algebraMap ℝ ℂ)), ‖μ‖ < 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture includes the consequence that $M_\\alpha^k u\\to0$ as $k\\to\\infty$ for every $u\\in\\mathbb R^m$ under repeated application of this fixed map.",
+      "id": "real_trajectory_limit",
+      "lean_fragment": "(∀ u : Fin m → ℝ, Tendsto (fun k : ℕ => (WallnerTokenContraction.Malpha m v α ^ k).mulVec u)\n        atTop (nhds 0))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c8e11ad51bd998d4961bc848a801933562f5af60",
+  "reading": {
+    "en": {
+      "contribution": "The target states the literal centered transfer matrix, the strict bound on its complex spectrum, and convergence of its iterates on every real initial vector.",
+      "credit": "Tobias Wallner, Dominik Krupke, Arne Schmidt and Sándor P. Fekete posed Conjecture 1 in arXiv:2608.27085v1 and proved the determinant bound in Lemma 3. TrureTuring proves the two target conclusions in TokenDampedSweepContraction.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The Token-1 mechanism modifies one collision row. A strict spectral radius bound explains asymptotic return to the velocity-proportional partition for a fixed repeated damped sweep.",
+      "statement": "Consider $n=m+1$ robots with positive speed magnitudes $v_1,\\ldots,v_n$ in the rotational regime, where adjacent pairs have alternating head-on encounters. Use the centered collision coordinates $u_i=x_i-x_i^*$ for $1\\le i\\le m$, where $x_i^*=(\\sum_{j=1}^i v_j)/(\\sum_{j=1}^n v_j)$. Write $u'$ for the result of one sweep and use the zero boundary coordinates $u_0=u_n=u_0'=u_n'=0$.\n\nDefine the real $m\\times m$ matrices $A$ and $B$ by stacking the undamped relations $Au'=Bu$ for $1\\le i\\le m$.\n$$\n\\begin{aligned}\ni\\text{ odd}:\\quad u_i'&=-u_i+\\frac{2v_{i+1}}{v_i+v_{i+1}}u_{i-1}\n                    +\\frac{2v_i}{v_i+v_{i+1}}u_{i+1},\\\\\ni\\text{ even}:\\quad (v_i+v_{i+1})u_i'-2v_{i+1}u_{i-1}'-2v_i u_{i+1}'\n  &=-(v_i+v_{i+1})u_i .\n\\end{aligned}\n$$\n\nIn the Token-1 sweep a single one-directional token between robots 1 and 2 slows robot 1 by the fixed factor $\\alpha$ on its token-carrying leg. Keep $A$ and obtain $B_\\alpha$ by replacing the first row of $B$ with the coefficients in the following relation.\n$$\nu_1'=\\frac{v_2(1-2\\alpha)-\\alpha v_1}{v_2+\\alpha v_1}u_1\n     +\\frac{2\\alpha v_1}{v_2+\\alpha v_1}u_2 .\n$$\n\nLet $M_\\alpha=A^{-1}B_\\alpha$. For every $m\\ge1$, every positive speed vector, and every $0<\\alpha<1$, does the spectral radius satisfy $\\rho(M_\\alpha)<1$? Equivalently, does every eigenvalue of $M_\\alpha$ over $\\mathbb C$ have modulus strictly less than one? The conjecture includes the consequence that $M_\\alpha^k u\\to0$ as $k\\to\\infty$ for every $u\\in\\mathbb R^m$ under repeated application of this fixed map.",
+      "title": "Spectral Contraction of the Token-1 Transfer Map (Wallner et al., Conjecture 1)"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留中心化转移矩阵的实际系数，陈述其复谱值的严格模界，以及对每个实初始向量反复更新后的收敛。",
+      "credit": "Tobias Wallner、Dominik Krupke、Arne Schmidt 与 Sándor P. Fekete 在 arXiv:2608.27085v1 提出猜想 1，并在引理 3 给出行列式界。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 TokenDampedSweepContraction.result 中证明了目标的两项结论。",
+      "motivation": "Token-1 机制只改变第一对机器人的碰撞更新。严格的谱半径界解释了为何反复应用同一阻尼更新时，碰撞位置趋于按速率比例划分的平衡位置。",
+      "statement": "考虑处于旋转阶段的 $n=m+1$ 个机器人，相邻机器人对交替发生迎面碰撞。各机器人的速率 $v_1,\\ldots,v_n$ 均为正。对 $1\\le i\\le m$，取中心化碰撞坐标 $u_i=x_i-x_i^*$，其中 $x_i^*=(\\sum_{j=1}^i v_j)/(\\sum_{j=1}^n v_j)$。以 $u'$ 表示一轮更新后的向量，边界坐标满足 $u_0=u_n=u_0'=u_n'=0$。\n\n将以下无阻尼关系按 $1\\le i\\le m$ 叠成 $Au'=Bu$，定义两个实 $m\\times m$ 矩阵 $A$ 和 $B$。\n$$\n\\begin{aligned}\ni\\text{ 为奇数}:\\quad u_i'&=-u_i+\\frac{2v_{i+1}}{v_i+v_{i+1}}u_{i-1}\n                    +\\frac{2v_i}{v_i+v_{i+1}}u_{i+1},\\\\\ni\\text{ 为偶数}:\\quad (v_i+v_{i+1})u_i'-2v_{i+1}u_{i-1}'-2v_i u_{i+1}'\n  &=-(v_i+v_{i+1})u_i .\n\\end{aligned}\n$$\n\n在 Token-1 的一轮更新中，机器人 1 与 2 之间有一个单向令牌，机器人 1 在持令牌的行程上按固定因子 $\\alpha$ 减速。保留 $A$，用下式的系数替换 $B$ 的第一行，得到 $B_\\alpha$。\n$$\nu_1'=\\frac{v_2(1-2\\alpha)-\\alpha v_1}{v_2+\\alpha v_1}u_1\n     +\\frac{2\\alpha v_1}{v_2+\\alpha v_1}u_2 .\n$$\n\n令 $M_\\alpha=A^{-1}B_\\alpha$。对每个 $m\\ge1$、每个正速率向量以及每个 $0<\\alpha<1$，是否都有 $\\rho(M_\\alpha)<1$，即 $M_\\alpha$ 在 $\\mathbb C$ 上的每个特征值的模都严格小于一？猜想还陈述了由此得到的收敛性。反复应用这一固定映射时，对每个 $u\\in\\mathbb R^m$ 都有 $M_\\alpha^k u\\to0$（$k\\to\\infty$）。",
+      "title": "Token-1 转移映射的谱收缩（Wallner 等，猜想 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-073449-15BB-wallner-krupke-schmidt-fekete-token-1-spectral-contraction",
+  "review_scope": {
+    "boundary_cases": "The case m=1 has two speeds and only the first row. Both centered endpoints vanish, and the strict interval excludes α=0 and α=1.",
+    "correspondence": {
+      "conclusion": "The complexified matrix has all spectral moduli strictly below one and its repeated real action tends to zero for every real initial vector.",
+      "correspondence": "Lean’s zero-based index i−1 changes the parity test relative to paper row i. Its castSucc and succ select the two neighboring robot speeds, and Fin m implements the zero endpoints through the permitted column range.",
+      "definitions": "Sections III and IV.A give the centered collision coordinates and the two parity rows. Section IV.B.1 modifies only the first row of B, with A retained and Mα defined by left multiplication by A inverse.",
+      "hypotheses": "The index sets record m≥1 and n=m+1, all speed magnitudes are strictly positive, and one real α in (0,1) is fixed for the entire iteration.",
+      "reviewer": "site-review-g_H9SLhjpd0eS1WdIJdK0k7BHF03KKIkfln_UcIuBdA",
+      "scope": "The target concerns Conjecture 1 for the fixed Token-1 map in the rotational regime. The paper discusses entry into that regime in RQ1 and defines Token-all separately in §IV.B.2.",
+      "source_statement": "Conjecture 1 in arXiv:2608.27085v1, §IV.B.1 on PDF p. 4, asks for the strict spectral radius bound and centered convergence under repeated application of Mα."
+    },
+    "dependencies": "The frozen Target imports Mathlib for matrix algebra, the complex spectrum and convergence. The proof cites TrureTuring TokenDampedSweepContraction.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "domains": "The variables range over finite positive chain lengths, positive real speed functions, real damping in the open unit interval, complex spectral values and real initial coordinate vectors.",
+    "nonvacuity": "The constant speed vector 1, length m=1, and damping α=1/2 satisfy all parameter hypotheses and give a genuine one-dimensional recurrence.",
+    "preparer": "site-publication-c8e11ad51bd998d4961bc848a801933562f5af60",
+    "reviewer": "site-review-g_H9SLhjpd0eS1WdIJdK0k7BHF03KKIkfln_UcIuBdA",
+    "source_sha256": "fe981c8279a8cb86d4ee8d563bafd7dc1a06845a13f7a067c4694b56ad80cf3a",
+    "target_digest": "f71026bb472ab0cbb3df333d8beb73ba7fd10bcb4efa027713c33b8b3c838115"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tobias Wallner",
+      "Dominik Krupke",
+      "Arne Schmidt",
+      "Sándor P. Fekete"
+    ],
+    "locator": "§IV.B.1, Conjecture 1 (Spectral contraction), PDF p. 4. The undamped odd and even rows are in §IV.A, PDF p. 3. The first-pair replacement is in §IV.B.1, PDF p. 4.",
+    "path": "README.md",
+    "prior_credit": "Wallner, Krupke, Schmidt and Fekete posed Conjecture 1 and proved the determinant bound in Lemma 3. Their Lemma 1 gives affine contraction for the two-robot illustration. TrureTuring proves the strict spectral bound and convergence of every real trajectory for the repeated Token-1 map in the fixed declaration cited below.",
+    "revision": "c8e11ad51bd998d4961bc848a801933562f5af60",
+    "sha256": "fe981c8279a8cb86d4ee8d563bafd7dc1a06845a13f7a067c4694b56ad80cf3a"
+  },
+  "source_digest": "fe981c8279a8cb86d4ee8d563bafd7dc1a06845a13f7a067c4694b56ad80cf3a",
+  "sources": {
+    "README.md": {
+      "sha256": "fe981c8279a8cb86d4ee8d563bafd7dc1a06845a13f7a067c4694b56ad80cf3a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Filter Topology\n\nnoncomputable def WallnerTokenContraction.A (m : ℕ) (v : Fin (m + 1) → ℝ) : Matrix (Fin m) (Fin m) ℝ :=\n  fun i j => if i.val % 2 = 0 then\n    if i = j then 1 else 0\n  else if i = j then v i.castSucc + v i.succ\n  else if j.val + 1 = i.val then -2 * v i.succ\n  else if i.val + 1 = j.val then -2 * v i.castSucc\n  else 0\n\nnoncomputable def WallnerTokenContraction.B (m : ℕ) (v : Fin (m + 1) → ℝ) : Matrix (Fin m) (Fin m) ℝ :=\n  fun i j => if i.val % 2 = 0 then\n    if i = j then -1\n    else if j.val + 1 = i.val then 2 * v i.succ / (v i.castSucc + v i.succ)\n    else if i.val + 1 = j.val then 2 * v i.castSucc / (v i.castSucc + v i.succ)\n    else 0\n  else if i = j then -(v i.castSucc + v i.succ) else 0\n\nnoncomputable def WallnerTokenContraction.Balpha (m : ℕ) (v : Fin (m + 1) → ℝ) (α : ℝ) :\n    Matrix (Fin m) (Fin m) ℝ :=\n  fun i j => if i.val = 0 then\n    if i = j then (v i.succ * (1 - 2 * α) - α * v i.castSucc) /\n      (v i.succ + α * v i.castSucc)\n    else if i.val + 1 = j.val then 2 * α * v i.castSucc /\n      (v i.succ + α * v i.castSucc)\n    else 0\n  else WallnerTokenContraction.B m v i j\n\nnoncomputable def WallnerTokenContraction.Malpha (m : ℕ) (v : Fin (m + 1) → ℝ) (α : ℝ) :\n    Matrix (Fin m) (Fin m) ℝ := (WallnerTokenContraction.A m v)⁻¹ * WallnerTokenContraction.Balpha m v α\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ), 1 ≤ m → ∀ (v : Fin (m + 1) → ℝ),\n    (∀ j, 0 < v j) → ∀ α : ℝ, 0 < α → α < 1 →\n      (∀ μ ∈ spectrum ℂ ((WallnerTokenContraction.Malpha m v α).map (algebraMap ℝ ℂ)), ‖μ‖ < 1) ∧\n      (∀ u : Fin m → ℝ, Tendsto (fun k : ℕ => (WallnerTokenContraction.Malpha m v α ^ k).mulVec u)\n        atTop (nhds 0))\n",
+    "state": "preparing",
+    "target_digest": "f71026bb472ab0cbb3df333d8beb73ba7fd10bcb4efa027713c33b8b3c838115"
+  },
+  "target_id": "proposition"
+}
