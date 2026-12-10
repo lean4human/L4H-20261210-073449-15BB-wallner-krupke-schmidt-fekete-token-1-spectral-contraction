@@ -24,6 +24,30 @@
           "value": "严格谱界说明，在旋转阶段对任何有限的正速率机器人链反复施加 Token-1 更新时，按速度比例划分的平衡位置具有渐近稳定性。"
         }
       },
+      "review": {
+        "boundary_cases": "The case m=1 has two speeds and only the first row. Both centered endpoints vanish, and the strict interval excludes α=0 and α=1.",
+        "correspondence": {
+          "conclusion": "The complexified matrix has all spectral moduli strictly below one and its repeated real action tends to zero for every real initial vector.",
+          "correspondence": "Lean’s zero-based index i−1 changes the parity test relative to paper row i. Its castSucc and succ select the two neighboring robot speeds, and Fin m implements the zero endpoints through the permitted column range.",
+          "definitions": "Sections III and IV.A give the centered collision coordinates and the two parity rows. Section IV.B.1 modifies only the first row of B, with A retained and Mα defined by left multiplication by A inverse.",
+          "hypotheses": "The index sets record m≥1 and n=m+1, all speed magnitudes are strictly positive, and one real α in (0,1) is fixed for the entire iteration.",
+          "reviewer": "site-review-g_H9SLhjpd0eS1WdIJdK0k7BHF03KKIkfln_UcIuBdA",
+          "scope": "The target concerns Conjecture 1 for the fixed Token-1 map in the rotational regime. The paper discusses entry into that regime in RQ1 and defines Token-all separately in §IV.B.2.",
+          "source_statement": "Conjecture 1 in arXiv:2608.27085v1, §IV.B.1 on PDF p. 4, asks for the strict spectral radius bound and centered convergence under repeated application of Mα."
+        },
+        "dependencies": "The frozen Target imports Mathlib for matrix algebra, the complex spectrum and convergence. The proof cites TrureTuring TokenDampedSweepContraction.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "domains": "The variables range over finite positive chain lengths, positive real speed functions, real damping in the open unit interval, complex spectral values and real initial coordinate vectors.",
+        "evidence": {
+          "audit_sha256": "950790ec6487b82cfea72eb432c7ceda33223c2d97fb4d4934bc646858f07c78",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1f8e6d1fbad3eac5e1dc59c226456f0d99abf5a0a6b8fd208524482006cc6290"
+        },
+        "nonvacuity": "The constant speed vector 1, length m=1, and damping α=1/2 satisfy all parameter hypotheses and give a genuine one-dimensional recurrence.",
+        "preparer": "site-publication-c8e11ad51bd998d4961bc848a801933562f5af60",
+        "reviewer": "site-review-g_H9SLhjpd0eS1WdIJdK0k7BHF03KKIkfln_UcIuBdA",
+        "source_sha256": "fe981c8279a8cb86d4ee8d563bafd7dc1a06845a13f7a067c4694b56ad80cf3a",
+        "target_digest": "f71026bb472ab0cbb3df333d8beb73ba7fd10bcb4efa027713c33b8b3c838115"
+      },
       "source": {
         "authors": [
           "Tobias Wallner",
@@ -37,7 +61,7 @@
         "revision": "c8e11ad51bd998d4961bc848a801933562f5af60",
         "sha256": "fe981c8279a8cb86d4ee8d563bafd7dc1a06845a13f7a067c4694b56ad80cf3a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f71026bb472ab0cbb3df333d8beb73ba7fd10bcb4efa027713c33b8b3c838115"
     }
   }
