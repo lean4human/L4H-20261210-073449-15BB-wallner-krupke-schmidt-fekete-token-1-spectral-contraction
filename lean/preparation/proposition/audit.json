@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Physical endpoints x₀=0 and xₙ=1 equal their equilibrium endpoints, so both centered endpoint coordinates and their updated values vanish. Fin m omits them.",
+      "clause": "centered_coordinates",
+      "conclusion": "The real vector of interior deviations is represented by Fin m → ℝ. The fixed affine equilibrium shift has already been taken in the linear system.",
+      "definitions": "Section III defines xᵢ as the collision positions and xᵢ* as the corresponding partial sum of speeds divided by their total. Section IV.A centers the position by subtracting xᵢ*.",
+      "dependencies": "The speed-proportional partition comes from §III on PDF p. 2. The passage to the centered system is in §IV.A on PDF p. 3 and motivates the real matrix type.",
+      "hypotheses": "Positive speed magnitudes make the total speed positive. Alternating head-on encounters in the rotational regime specify the origin of the centered linear dynamics.",
+      "nonvacuity": "For m=1 with both speeds equal to 1, the midpoint is the equilibrium and there is one real interior deviation. The centered state space also includes its zero vector.",
+      "quantifiers": "The source indexes the m interior pair coordinates from 1 to m and the m+1 speeds from 1 to n. Lean uses Fin m and Fin (m + 1) with zero-based indices.",
+      "scope_and_credit": "Wallner, Krupke, Schmidt and Fekete define the collision coordinates. The Lean target works directly on the resulting centered linear state space for Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At row 1 the left endpoint is omitted. An odd row m omits the right endpoint. When m=1 both neighboring endpoint contributions are zero.",
+      "clause": "odd_rows",
+      "conclusion": "The odd row of Au′=Bu gives exactly the displayed update, with uʼᵢ on the left and the old central and neighboring coordinates on the right.",
+      "definitions": "In the odd phase A has an identity row. The diagonal of B is −1. With a=vᵢ and b=vᵢ₊₁, the left old-state weight is 2b/(a+b) and the right weight is 2a/(a+b).",
+      "dependencies": "The row and centering in §IV.A, PDF p. 3, give the identity row of A in Target lines 5–7 and the odd coefficients of B in lines 13–18.",
+      "hypotheses": "All adjacent speeds are positive, so every denominator in this row is positive. The sweep order supplies the old neighboring deviations in the odd phase.",
+      "nonvacuity": "With m=3 and all four speeds equal to 1, rows 1 and 3 are odd and their existing neighbor coefficient equals 1.",
+      "quantifiers": "For every source row with odd i between 1 and m, the Lean row index i−1 has even value and selects the indicated branch of A and B.",
+      "scope_and_credit": "The paper authors supply the undamped odd relation. It supplies the odd rows retained by the Token-1 update away from the first pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An even last row omits the right endpoint. For m=1 the dimension contains only the odd first row, which is permitted by the source range.",
+      "clause": "even_rows",
+      "conclusion": "The even equation places the current updated coordinate and the updated-neighbor terms in A. Its right-hand side is just −(a+b) times the old central coordinate.",
+      "definitions": "With a=vᵢ and b=vᵢ₊₁, A has diagonal a+b and updated-neighbor entries −2b on the left and −2a on the right. B has diagonal −(a+b).",
+      "dependencies": "Section IV.A, PDF p. 3, fixes the two-phase order and the signs. Target lines 5–11 and 19 set the matching A and B entries.",
+      "hypotheses": "Both adjacent speeds are positive. The odd phase has already updated every interior neighbor used by an even row.",
+      "nonvacuity": "For m=2 with speeds all equal to 1, row 2 contains the updated row 1 on the left and a zero right endpoint, so the even branch occurs.",
+      "quantifiers": "For every source row with even i between 1 and m, the Lean row index i−1 has odd value and selects the complementary matrix branch.",
+      "scope_and_credit": "Wallner, Krupke, Schmidt and Fekete give these undamped even equations, which also apply in the Token-1 sweep.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m=1 the accessing test has no right-neighbor column and u₂=0. The remaining scalar equals the robot-1-first coefficient in Lemma 1.",
+      "clause": "damped_first_row",
+      "conclusion": "The timing equality gives the same two coefficients for x₁′ in terms of x₁ and x₂. At equilibrium v₂x₁* = v₁(x₂*−x₁*) implies that the row fixes x₁*. Subtracting the equilibrium gives the frozen row in u.",
+      "definitions": "Solving the time equality in §IV.B.1 gives a diagonal numerator v₂(1−2α)−αv₁ and right-neighbor numerator 2αv₁ over the common denominator v₂+αv₁.",
+      "dependencies": "Section IV.B.1 on PDF p. 4 gives the travel-time equality and first-row-only replacement. Section III, Lemma 1, gives the endpoint specialization on PDF p. 2.",
+      "hypotheses": "The denominator is positive because v₁ and v₂ are positive and α>0. The factor α lies strictly below 1 and is applied to robot 1 on its token-carrying leg.",
+      "nonvacuity": "With m=2, speeds equal to 1 and α=1/2, the first-row diagonal is −1/3 and the right-neighbor coefficient is 2/3, so both roles are represented.",
+      "quantifiers": "The modification affects source row 1 for every admissible size, speed vector and fixed α. Lean tests for row value zero and leaves the other rows of B in use.",
+      "scope_and_credit": "The paper authors define the first-pair Token-1 mechanism and its damped step. Their separate Token-all mechanism is given in §IV.B.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m=1 the sole row of A is the identity, so the inverse exists there as well. For the endpoint rows only interior matrix columns participate.",
+      "clause": "transfer_map",
+      "conclusion": "Solving Au′=Bαu gives u′=A⁻¹Bαu. Lean uses the matrix inverse and multiplies it on the left of Balpha in the same order.",
+      "definitions": "A has identity rows for odd source indices and even rows with positive diagonal coupling only to odd neighbors. Ordering odd coordinates first exhibits an invertible block triangular matrix.",
+      "dependencies": "The undamped stacked system appears in §IV.A and the unchanged A and formula for Mα appear in §IV.B.1. Invertibility follows from the already specified rows.",
+      "hypotheses": "Positive speeds ensure that every even diagonal is positive. The first-row change is confined to Bα and A is the same matrix as for the undamped sweep.",
+      "nonvacuity": "For any m≥1 one may take all speeds equal to 1 and α=1/2. The odd and even diagonal entries of A then equal 1 and 2 respectively.",
+      "quantifiers": "For each admissible m, positive speed vector v and fixed α, the matrices define one real endomorphism of the entire centered state space.",
+      "scope_and_credit": "The paper authors specify the transfer map. The formalization applies the resulting single map to the centered vector at each time step.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two-robot case m=1 is included. The empty interior m=0, nonpositive speeds and the damping endpoints α=0 and α=1 fall outside the chosen parameter domain.",
+      "clause": "domain_and_fixed_parameter",
+      "conclusion": "Both mathematical conclusions are under the same parameter quantifiers. The iteration index in the second conjunct changes the power of the chosen matrix.",
+      "definitions": "The quantifiers describe a finite chain with n=m+1, one positive speed per robot, and a chosen Mα used throughout the sequence of sweeps.",
+      "dependencies": "Section III defines positive velocity magnitudes, §IV.A sets m=n−1, and §IV.B.1 gives the open damping interval and repeated map.",
+      "hypotheses": "The pointwise positive speed condition and 0<α<1 are the only parameter inequalities. Centering and the zero endpoints are encoded by the matrix entries and types.",
+      "nonvacuity": "The domain is inhabited at m=1 by the constant speed function with value 1 and the real damping factor 1/2.",
+      "quantifiers": "Lean universally quantifies over each natural m at least 1, every real speed function on Fin (m + 1), and every real α satisfying both strict bounds.",
+      "scope_and_credit": "The assumptions match the paper authors’ finite-chain linear conjecture. Entry into the rotational regime and general token switching have separate scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since m≥1 the complex characteristic polynomial has positive degree and the spectrum is nonempty. A zero eigenvalue is allowed by strict contraction.",
+      "clause": "strict_complex_spectrum",
+      "conclusion": "The finite complex spectrum has a maximum modulus, so strict inequality for every spectral modulus expresses the original ρ(Mα)<1 in the positive direction.",
+      "definitions": "The entrywise map algebraMap ℝ ℂ forms the complex matrix with the same real entries. In finite dimension its spectrum consists of its complex eigenvalues.",
+      "dependencies": "Conjecture 1 states the strict spectral radius inequality. Standard finite-dimensional complex linear algebra identifies it with the quantified Lean spectral bound.",
+      "hypotheses": "The strict norm bound uses the positive finite-chain data and the open damping interval that govern both conjuncts of the target.",
+      "nonvacuity": "For m=1 with v₁=v₂=1 and α=1/2 the spectral modulus of the scalar map is 1/3. The target also covers chains of arbitrary finite size.",
+      "quantifiers": "After fixing arbitrary admissible m, v and α, Lean quantifies over every complex spectral value of the corresponding real matrix after extending scalars.",
+      "scope_and_credit": "The paper attributes the strict bound to its conjecture. Lemma 3 gives the determinant bound. The fixed TrureTuring result proves the strict spectral conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The expression includes the zero trajectory and any nonzero real initial vector, as well as the one-coordinate case. The limit is asymptotic in the iteration count.",
+      "clause": "real_trajectory_limit",
+      "conclusion": "The stated u→0 consequence is represented by Tendsto atTop (nhds 0) for the entire real trajectory. It is included together with the strict complex spectral bound.",
+      "definitions": "Matrix powers of the fixed Malpha act through mulVec. The limit is the zero vector in the topology of the finite real coordinate space.",
+      "dependencies": "The limit wording follows Conjecture 1. The fixed theorem supplies the limit for all real vectors from its strict spectral bound via its matrix-power lemma.",
+      "hypotheses": "The limit shares the size, speed and damping hypotheses of the first conjunct. It uses centered coordinates of the rotational sweep.",
+      "nonvacuity": "The one-coordinate example with equal speeds and α=1/2 has a nonzero real initial vector available. The zero vector is also permitted in every dimension.",
+      "quantifiers": "For each fixed admissible chain and α, the second conjunct ranges over all real interior vectors u. The natural index k tends to infinity.",
+      "scope_and_credit": "Wallner, Krupke, Schmidt and Fekete state the limit for repeated Mα. TrureTuring proves it alongside the spectral bound in result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1f8e6d1fbad3eac5e1dc59c226456f0d99abf5a0a6b8fd208524482006cc6290",
+  "repository": "lean4human/L4H-20261210-073449-15BB-wallner-krupke-schmidt-fekete-token-1-spectral-contraction",
+  "reviewer_operation": "site-review-g_H9SLhjpd0eS1WdIJdK0k7BHF03KKIkfln_UcIuBdA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight source excerpts cover the centered variables and endpoints, both parity rows, the first-row Token-1 replacement, the matrix product and parameter domain, and both conjuncts in the frozen Lean goal. The excerpts are anchored to the frozen manuscript and Target.lean. Sections III, IV.A and IV.B.1 supply the definitions, while Conjecture 1 gives the strict spectral radius and the zero limit for repeated Mα. The bilingual publication receipt preserves these mathematical conditions. The separate simulation questions in §V are broader than the requested fixed-map proposition.",
+  "source_digest": "fe981c8279a8cb86d4ee8d563bafd7dc1a06845a13f7a067c4694b56ad80cf3a",
+  "target_id": "proposition"
+}
